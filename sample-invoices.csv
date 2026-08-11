@@ -1,0 +1,7 @@
+invoice_id,customer,contact_name,amount,currency,due_date,days_overdue
+INV-1042,Bluepeak Retail,Anita Rao,84500,INR,2026-07-12,30
+INV-1055,Northgate Logistics,Rahul Mehta,212300,INR,2026-07-28,14
+INV-1061,Studio Verve,Kavya Nair,15200,INR,2026-08-02,9
+INV-1073,Orbit Foods,Devraj Singh,340000,INR,2026-06-20,52
+INV-1088,Lumen Analytics,Priya Iyer,58900,INR,2026-08-06,5
+INV-1091,Cedarline Traders,Farhan Ali,127000,INR,2026-08-09,2

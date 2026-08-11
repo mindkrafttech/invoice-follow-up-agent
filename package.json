@@ -1,0 +1,9 @@
+{
+  "name": "ledger-invoice-follow-up-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Autonomous invoice follow-up agent: tiers overdue invoices and drafts a matched follow-up email via Claude.",
+  "engines": {
+    "node": ">=18"
+  }
+}

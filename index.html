@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ledger — Invoice Follow-Up Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="perforation" aria-hidden="true"></div>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="stamp-logo">
+      <span class="stamp-ring">L</span>
+    </div>
+    <div class="masthead-text">
+      <h1>Ledger</h1>
+      <p class="tagline">Autonomous follow-up for outstanding invoices</p>
+    </div>
+    <div class="masthead-meta">
+      <span id="modeIndicator" class="mode-pill">checking mode…</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="intro-row">
+    <div class="summary-cards" id="summaryCards"></div>
+    <div class="upload-box">
+      <label for="csvInput" class="upload-label">
+        <span class="upload-icon">↥</span>
+        Load a different invoice file (.csv)
+      </label>
+      <input type="file" id="csvInput" accept=".csv" hidden />
+      <button id="loadSampleBtn" class="link-btn">reset to sample data</button>
+    </div>
+  </section>
+
+  <section class="ledger-wrap">
+    <div class="ledger-head-row">
+      <span class="col col-id">Invoice</span>
+      <span class="col col-customer">Customer</span>
+      <span class="col col-amount">Amount</span>
+      <span class="col col-due">Due</span>
+      <span class="col col-status">Status</span>
+      <span class="col col-action"></span>
+    </div>
+    <div id="ledgerBody" class="ledger-body"></div>
+  </section>
+
+  <p class="footnote">
+    Tiering logic: <strong>0 days</strong> → on track · <strong>1–13</strong> → reminder ·
+    <strong>14–29</strong> → firm · <strong>30+</strong> → urgent.
+    Each draft is generated fresh per invoice based on its tier and contact.
+  </p>
+</main>
+
+<aside id="draftPanel" class="draft-panel" aria-hidden="true">
+  <div class="draft-panel-inner">
+    <button id="closePanelBtn" class="close-btn" aria-label="Close">×</button>
+    <div class="draft-stamp" id="draftStamp">DRAFT</div>
+    <p class="draft-meta" id="draftMeta">—</p>
+    <div class="draft-field">
+      <label>Subject</label>
+      <div class="draft-subject" id="draftSubject">—</div>
+    </div>
+    <div class="draft-field">
+      <label>Body</label>
+      <textarea id="draftBody" class="draft-body" spellcheck="false"></textarea>
+    </div>
+    <div class="draft-actions">
+      <button id="copyBtn" class="primary-btn">Copy draft</button>
+      <button id="regenBtn" class="ghost-btn">Regenerate</button>
+    </div>
+    <p class="draft-source" id="draftSource"></p>
+  </div>
+</aside>
+
+<div id="scrim" class="scrim" aria-hidden="true"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
